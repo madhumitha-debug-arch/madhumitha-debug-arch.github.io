@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MADHUMITHA S — Computer Science Engineering Portfolio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            burnt: {
+              DEFAULT: '#C85A17',
+              light: '#D4621A',
+              dark: '#9E3D10',
+            },
+            cream: '#FAF6F0',
+            sand: '#EDE3D5',
+            charcoal: {
+              DEFAULT: '#1A1A1A',
+              card: '#242424',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Ambient animated hero background gradient */
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-ambient {
+      background: linear-gradient(-45deg, #C85A17, #D4621A, #8C3311, #1A1A1A);
+      background-size: 300% 300%;
+      animation: ambientShift 14s ease infinite;
+    }
+
+    /* Subtle floating particle orbs in Hero */
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-20px) translateX(12px); }
+    }
+    .orb-1 { animation: floatOrb 9s ease-in-out infinite; }
+    .orb-2 { animation: floatOrb 12s ease-in-out infinite reverse; }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal pop animation */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #1A1A1A; }
+    ::-webkit-scrollbar-thumb { background: #C85A17; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4621A; }
+  </style>
+</head>
+<body class="bg-charcoal text-cream font-sans antialiased selection:bg-burnt-light selection:text-white">
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center font-extrabold text-sm tracking-tight group-hover:bg-burnt-light group-hover:border-burnt-light transition">
+          MS
+        </div>
+        <div class="leading-tight">
+          <span class="block text-sm font-bold tracking-wide text-white">MADHUMITHA S</span>
+          <span class="block text-[11px] text-white/75 font-medium">I CS-A • 26CS202</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-white/85">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#experience" class="hover:text-white transition">Certificates</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-white text-charcoal font-semibold text-xs hover:bg-burnt-light hover:text-white transition shadow-sm">
+          Contact Me
+        </a>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20 transition" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-4">
+      <a href="#about" class="block text-sm font-medium text-cream/90 hover:text-burnt-light transition">About</a>
+      <a href="#experience" class="block text-sm font-medium text-cream/90 hover:text-burnt-light transition">Experience &amp; Certificates</a>
+      <a href="#projects" class="block text-sm font-medium text-cream/90 hover:text-burnt-light transition">Projects</a>
+      <a href="#contact" class="block text-center py-2.5 rounded-full bg-burnt-light text-white text-sm font-semibold hover:bg-burnt transition">Contact Me</a>
+    </div>
+  </header>
+
+  <!-- ================= 1. HERO SECTION (FULL-BLEED BURNT ORANGE) ================= -->
+  <section id="home" class="relative min-h-screen flex items-center overflow-hidden hero-ambient">
+    <!--
+      ==================================================================
+      HOW TO ADD YOUR HIGGSFIELD HERO VIDEO:
+      Uncomment the <video> tag below and replace "hero-video.mp4" with
+      your exported Higgsfield MP4 file path!
+      ==================================================================
+      <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-multiply">
+        <source src="hero-video.mp4" type="video/mp4" />
+      </video>
+    -->
+
+    <!-- Ambient glowing orbs -->
+    <div class="orb-1 absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-300/20 blur-3xl pointer-events-none"></div>
+    <div class="orb-2 absolute bottom-10 -left-20 w-80 h-80 rounded-full bg-black/30 blur-3xl pointer-events-none"></div>
+
+    <!-- Warm gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-charcoal/90 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 w-full">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-semibold text-white tracking-wide">
+          <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+          Coimbatore, Tamil Nadu, India • KPRIET
+        </div>
+
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.06] drop-shadow-sm">
+          MADHUMITHA S
+        </h1>
+
+        <p class="text-lg sm:text-2xl font-medium text-cream/95 leading-relaxed max-w-2xl">
+          B.E. Computer Science &amp; Engineering &middot; KPRIET | Cloud, Cybersecurity &amp; AI Enthusiast
+        </p>
+
+        <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
+          First-Year B.E. CSE (I CS-A • Roll No: 26CS202) at KPR Institute of Engineering and Technology, passionate about cloud infrastructure, cybersecurity, AI workflows, and real-world hardware prototyping.
+        </p>
+
+        <!-- Hero CTA Buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#experience" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-charcoal font-bold text-sm hover:bg-cream hover:scale-[1.02] transition shadow-lg">
+            View Original Certificates
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="assets/Madhumitha_S_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white font-semibold text-sm hover:bg-white/25 transition">
+            Download Resume
+          </a>
+        </div>
+
+        <!-- Hero Stats Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-8 mt-8 border-t border-white/20 max-w-3xl">
+          <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <p class="text-2xl sm:text-3xl font-extrabold text-white">11</p>
+            <p class="text-xs font-medium text-white/80 mt-0.5">Verified Certificates</p>
+          </div>
+          <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <p class="text-xl sm:text-2xl font-extrabold text-white">1st Year</p>
+            <p class="text-xs font-medium text-white/80 mt-0.5">B.E. CSE · 26CS202</p>
+          </div>
+          <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <p class="text-xl sm:text-2xl font-extrabold text-white">Coimbatore</p>
+            <p class="text-xs font-medium text-white/80 mt-0.5">Tamil Nadu, India</p>
+          </div>
+          <div class="bg-black/20 backdrop-blur-md border border-white/15 rounded-2xl p-4">
+            <p class="text-xl sm:text-2xl font-extrabold text-white">2026</p>
+            <p class="text-xs font-medium text-white/80 mt-0.5">Batch</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. ABOUT SECTION (CREAM #FAF6F0) ================= -->
+  <section id="about" class="bg-cream text-charcoal py-20 sm:py-28">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+        <!-- Portrait Frame -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-gradient-to-br from-burnt/20 via-sand to-cream aspect-[4/5] flex items-center justify-center group">
+            <img
+              src="assets/portrait.webp"
+              alt="MADHUMITHA S"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('portraitFallback').classList.remove('hidden');"
+            />
+            <div id="portraitFallback" class="hidden text-center p-8 space-y-3">
+              <div class="w-28 h-28 mx-auto rounded-full bg-charcoal text-cream flex items-center justify-center text-4xl font-serif font-bold shadow-lg border-4 border-burnt-light">
+                MS
+              </div>
+              <p class="text-xs font-bold uppercase tracking-widest text-burnt">Portrait Placeholder</p>
+              <p class="text-xs text-neutral-600 max-w-[210px] mx-auto">Place <code>assets/portrait.webp</code> beside this file to display your photo.</p>
+            </div>
+
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-charcoal/85 via-charcoal/40 to-transparent p-6 text-white">
+              <p class="font-bold text-lg tracking-tight">MADHUMITHA S</p>
+              <p class="text-xs text-white/80 font-medium">I CS-A • Roll No: 26CS202 • KPRIET</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-burnt mb-2">About Me</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal leading-tight">
+              First-Year Engineer. Lifelong Builder.
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-neutral-700 leading-relaxed">
+            I am a first-year <strong>B.E. Computer Science and Engineering</strong> student (Section: <strong>I CS-A</strong>, Roll No: <strong>26CS202</strong>) at <strong>KPR Institute of Engineering and Technology</strong>, Coimbatore.
+          </p>
+
+          <p class="text-base text-neutral-600 leading-relaxed">
+            My engineering journey combines hands-on innovation with strong technical foundations. I actively competed in the <strong>FUSION 2026 24-Hour Hardware Hackathon</strong> (Theme: Smart Campus &amp; Buildings), earned industry-recognized certifications including <strong>AWS Cloud Practitioner Essentials</strong> and <strong>Cisco Introduction to Cybersecurity</strong>, and contributed to community empowerment through <strong>NSS Rural Outreach</strong>.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="p-4 rounded-2xl bg-white border border-sand shadow-sm">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-burnt">Institution</span>
+              <span class="block text-sm font-bold text-charcoal mt-1">KPR Institute of Engineering and Technology</span>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-sand shadow-sm">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-burnt">Core Interests</span>
+              <span class="block text-sm font-bold text-charcoal mt-1">Cloud, AI Tools, Cybersecurity &amp; IoT</span>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="assets/Madhumitha_S_Resume.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-charcoal text-cream text-xs font-bold hover:bg-burnt transition shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              View / Download Resume (PDF)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. EXPERIENCE, ACHIEVEMENTS & CERTIFICATIONS (SAND #EDE3D5) ================= -->
+  <section id="experience" class="bg-sand text-charcoal py-20 sm:py-28 border-t border-amber-900/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-burnt mb-2">11 Unique Original Credentials</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal">Experience &amp; Certifications</h2>
+        <p class="text-sm sm:text-base text-neutral-700 mt-3">
+          Reverse-chronological showcase of all 11 unique, deduplicated certificates. Click <strong>View Original Certificate</strong> on any card to open the actual PDF file inside the viewer.
+        </p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12 reveal" id="filterBar">
+        <button data-filter="All" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-charcoal text-cream border border-charcoal transition">
+          All (11)
+        </button>
+        <button data-filter="Technical & Cloud" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-cream text-charcoal border border-amber-900/20 hover:border-burnt transition">
+          Technical &amp; Cloud (4)
+        </button>
+        <button data-filter="Hackathons & AI" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-cream text-charcoal border border-amber-900/20 hover:border-burnt transition">
+          Hackathons &amp; AI (2)
+        </button>
+        <button data-filter="Leadership & Social" class="filter-btn px-5 py-2 rounded-full text-xs font-bold bg-cream text-charcoal border border-amber-900/20 hover:border-burnt transition">
+          Leadership &amp; Social (5)
+        </button>
+      </div>
+
+      <!-- Certificate Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="certGrid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. PROJECTS SECTION (DARK CHARCOAL #1A1A1A) ================= -->
+  <section id="projects" class="bg-charcoal text-cream py-20 sm:py-28 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-burnt-light mb-2">Featured Work</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Projects &amp; Labs</h2>
+        <p class="text-sm sm:text-base text-neutral-400 mt-3">
+          Applied concepts spanning hardware hackathon prototyping, cloud security fundamentals, and AI-powered productivity workflows.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+        <!-- Project 1 -->
+        <article class="group rounded-3xl bg-charcoal-card border border-white/10 overflow-hidden hover:border-burnt-light/70 transition duration-300 flex flex-col">
+          <div class="h-48 relative overflow-hidden bg-gradient-to-br from-burnt/40 via-amber-900/30 to-charcoal flex items-center justify-center p-6">
+            <svg class="w-full h-full opacity-95 group-hover:scale-105 transition duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="280" height="120" rx="16" stroke="#D4621A" stroke-width="1.5" stroke-dasharray="6 6" fill="rgba(212,98,26,0.08)"/>
+              <circle cx="95" cy="80" r="28" stroke="#FAF6F0" stroke-width="2" fill="rgba(200,90,23,0.25)"/>
+              <circle cx="95" cy="80" r="10" fill="#D4621A"/>
+              <path d="M123 80 H185 L210 55 H255" stroke="#FAF6F0" stroke-width="2" stroke-linecap="round"/>
+              <path d="M185 80 L210 105 H255" stroke="#D4621A" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="258" cy="55" r="5" fill="#FAF6F0"/>
+              <circle cx="258" cy="105" r="5" fill="#D4621A"/>
+            </svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white leading-snug group-hover:text-burnt-light transition">
+                Smart Campus &amp; Building Automation Prototype
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Designed during the FUSION 2026 24-Hour Hardware Hackathon under Theme 1: Smart Campus &amp; Buildings to improve energy efficiency and automation.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/10">
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-burnt-light">Hardware</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">IoT</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">Smart Campus</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="group rounded-3xl bg-charcoal-card border border-white/10 overflow-hidden hover:border-burnt-light/70 transition duration-300 flex flex-col">
+          <div class="h-48 relative overflow-hidden bg-gradient-to-br from-neutral-800 via-burnt/25 to-charcoal flex items-center justify-center p-6">
+            <svg class="w-full h-full opacity-95 group-hover:scale-105 transition duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M160 28 L220 52 V92 C220 120 192 138 160 146 C128 138 100 120 100 92 V52 L160 28Z" stroke="#D4621A" stroke-width="2" fill="rgba(212,98,26,0.12)"/>
+              <path d="M140 84 L154 98 L184 68" stroke="#FAF6F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white leading-snug group-hover:text-burnt-light transition">
+                Cloud &amp; Cybersecurity Learning Lab
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Hands-on study track covering AWS Cloud Practitioner core services, IAM, pricing, and Cisco NetAcad network security &amp; threat defense fundamentals.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/10">
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-burnt-light">AWS</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">Cisco NetAcad</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">Cybersecurity</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="group rounded-3xl bg-charcoal-card border border-white/10 overflow-hidden hover:border-burnt-light/70 transition duration-300 flex flex-col">
+          <div class="h-48 relative overflow-hidden bg-gradient-to-br from-burnt/30 via-charcoal to-charcoal flex items-center justify-center p-6">
+            <svg class="w-full h-full opacity-95 group-hover:scale-105 transition duration-500" viewBox="0 0 320 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="40" y="28" width="240" height="104" rx="12" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+              <circle cx="60" cy="46" r="4" fill="#D4621A"/>
+              <circle cx="74" cy="46" r="4" fill="#FAF6F0" fill-opacity="0.4"/>
+              <circle cx="88" cy="46" r="4" fill="#FAF6F0" fill-opacity="0.2"/>
+              <rect x="60" y="68" width="120" height="8" rx="4" fill="#D4621A"/>
+              <rect x="60" y="86" width="190" height="6" rx="3" fill="rgba(250,246,240,0.45)"/>
+              <rect x="60" y="100" width="150" height="6" rx="3" fill="rgba(250,246,240,0.25)"/>
+            </svg>
+          </div>
+          <div class="p-6 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-white leading-snug group-hover:text-burnt-light transition">
+                AI Productivity &amp; Data Workflow Suite
+              </h3>
+              <p class="text-sm text-neutral-400 mt-2.5 leading-relaxed">
+                Structured Claude &amp; AI Tools workflows for rapid presentation creation, automated data analysis, and faster code debugging.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-white/10">
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-burnt-light">AI Tools</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">Claude</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] font-semibold text-cream/80">Automation</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CONTACT SECTION (DARK CHARCOAL #1A1A1A) ================= -->
+  <section id="contact" class="bg-charcoal text-cream py-20 sm:py-28 border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-burnt-light mb-3">Contact</p>
+      <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight">
+        Let&rsquo;s Connect &amp; Collaborate.
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-400 max-w-xl mx-auto mt-4 leading-relaxed">
+        Always open to hackathon teams, learning opportunities, internships, and meaningful engineering conversations.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
+        <!-- Email -->
+        <a href="mailto:sampathsampath0569@gmail.com" class="group p-5 rounded-2xl bg-charcoal-card border border-white/10 hover:border-burnt-light transition text-left">
+          <div class="w-10 h-10 rounded-xl bg-burnt/20 text-burnt-light flex items-center justify-center mb-4 group-hover:bg-burnt-light group-hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Email</p>
+          <p class="text-xs font-semibold text-white mt-1 break-all">sampathsampath0569@gmail.com</p>
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:+918883520467" class="group p-5 rounded-2xl bg-charcoal-card border border-white/10 hover:border-burnt-light transition text-left">
+          <div class="w-10 h-10 rounded-xl bg-burnt/20 text-burnt-light flex items-center justify-center mb-4 group-hover:bg-burnt-light group-hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Phone</p>
+          <p class="text-sm font-semibold text-white mt-1">+91 8883520467</p>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/madhumitha-s-363459431?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-charcoal-card border border-white/10 hover:border-burnt-light transition text-left">
+          <div class="w-10 h-10 rounded-xl bg-burnt/20 text-burnt-light flex items-center justify-center mb-4 group-hover:bg-burnt-light group-hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">LinkedIn</p>
+          <p class="text-sm font-semibold text-white mt-1">Madhumitha S &rarr;</p>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/madhumitha-debug-arch" target="_blank" rel="noopener noreferrer" class="group p-5 rounded-2xl bg-charcoal-card border border-white/10 hover:border-burnt-light transition text-left">
+          <div class="w-10 h-10 rounded-xl bg-burnt/20 text-burnt-light flex items-center justify-center mb-4 group-hover:bg-burnt-light group-hover:text-white transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-neutral-500">GitHub</p>
+          <p class="text-sm font-semibold text-white mt-1">madhumitha-debug-arch &rarr;</p>
+        </a>
+      </div>
+
+      <p class="text-xs text-neutral-500 mt-14">
+        Built with care in Coimbatore • Always learning, always building.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-black text-neutral-500 py-7 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>&copy; 2026 <strong class="text-cream">MADHUMITHA S</strong> • I CS-A (26CS202) • KPR Institute of Engineering and Technology.</p>
+      <div class="flex items-center gap-6">
+        <a href="#about" class="hover:text-burnt-light transition">About</a>
+        <a href="#experience" class="hover:text-burnt-light transition">Certificates</a>
+        <a href="#projects" class="hover:text-burnt-light transition">Projects</a>
+        <a href="#home" class="text-cream font-semibold hover:text-burnt-light transition">Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= CERTIFICATE PREVIEW MODAL ================= -->
+  <div id="certModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-pop relative w-full max-w-4xl bg-cream text-charcoal rounded-3xl border border-sand shadow-2xl overflow-hidden h-[90vh] flex flex-col">
+      <!-- Top Bar -->
+      <div class="flex items-start sm:items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-sand/90 border-b border-amber-900/10">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-burnt" id="modalCategory">Verified Credential</span>
+            <span class="text-[11px] font-semibold text-neutral-500" id="modalDate">—</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-charcoal leading-tight truncate mt-0.5" id="modalTitle">Certificate Title</h3>
+          <p class="text-xs text-neutral-600 truncate" id="modalOrg">Organization</p>
+        </div>
+        <button onclick="closeCertModal()" class="p-2 rounded-xl hover:bg-black/10 text-charcoal transition shrink-0" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Original PDF Viewer Body -->
+      <div class="relative flex-1 bg-neutral-900 flex flex-col min-h-0">
+        <iframe
+          id="modalPdfFrame"
+          src=""
+          title="Original Certificate PDF"
+          class="w-full h-full border-0 bg-white"
+        ></iframe>
+
+        <!-- Graceful notice bar below PDF for local folder guidance -->
+        <div class="px-5 py-2.5 bg-charcoal text-cream/85 text-[11px] flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-t border-white/10">
+          <span>
+            <strong class="text-burnt-light">Original file:</strong>
+            <code class="font-mono text-cream" id="modalFilePath">assets/certificates/</code>
+          </span>
+          <span class="text-neutral-400">
+            Not loading? Place <code>assets/certificates/</code> in the same folder as <code>index.html</code>.
+          </span>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3.5 bg-sand/90 border-t border-amber-900/10">
+        <span class="text-[11px] font-mono text-neutral-700 truncate max-w-xs sm:max-w-md" id="modalId">—</span>
+        <div class="flex items-center gap-2.5">
+          <a id="modalOpenFull" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-charcoal border border-amber-900/20 text-xs font-bold hover:border-burnt transition">
+            Open Full PDF
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <a id="modalDownload" href="#" download class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-burnt text-white text-xs font-bold hover:bg-burnt-dark transition">
+            Download PDF
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </a>
+          <button onclick="closeCertModal()" class="px-4 py-2 rounded-full bg-charcoal text-white text-xs font-semibold hover:bg-neutral-800 transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    // 11 UNIQUE, deduplicated original certificates mapped to assets/certificates/
+    const certificates = [
+      {
+        title: "AI Tools & Claude Workshop",
+        org: "be10x",
+        date: "Dec 17, 2026",
+        category: "Hackathons & AI",
+        certId: "Verified be10x Certificate",
+        file: "assets/certificates/AI-Tools-Claude-Workshop-be10x.pdf",
+        desc: "Completed hands-on workshop focused on creating presentations, analyzing data, and coding/debugging faster with Claude and AI tools.",
+        tags: ["AI Tools", "Claude"]
+      },
+      {
+        title: "FUSION 2026 – 24-Hours Hardware Hackathon",
+        org: "KPRIET (Theme 1: Smart Campus & Buildings)",
+        date: "Dec 04–05, 2026",
+        category: "Hackathons & AI",
+        certId: "Theme 1: Smart Campus & Buildings",
+        file: "assets/certificates/FUSION-2026-Hardware-Hackathon.pdf",
+        desc: "Participated in the 24-hour hardware hackathon designing innovative smart campus and building automation solutions.",
+        tags: ["Hackathon", "Hardware"]
+      },
+      {
+        title: "Swadeshi Knowledge Quiz 2026",
+        org: "Swadeshi Jagran Manch Tamil Nadu",
+        date: "Nov 26, 2026",
+        category: "Leadership & Social",
+        certId: "SQ26-EYHDC2 · Score: 18/20 (90% Distinction)",
+        file: "assets/certificates/Swadeshi-Knowledge-Quiz-2026.pdf",
+        desc: "Achieved Distinction (90% score) demonstrating knowledge of self-reliance, Swadeshi history, and local enterprise.",
+        tags: ["Distinction", "90% Score"]
+      },
+      {
+        title: "Constitution Day Quiz 2026",
+        org: "Ministry of Youth Affairs & Sports / MyGov / MY Bharat",
+        date: "Nov 25, 2026",
+        category: "Leadership & Social",
+        certId: "National Quiz Participation",
+        file: "assets/certificates/Constitution-Day-Quiz-2026.pdf",
+        desc: "National civic awareness participation acknowledged by MY Bharat and MyGov.",
+        tags: ["MyGov", "Civic Awareness"]
+      },
+      {
+        title: "Introduction to Cybersecurity",
+        org: "Cisco Networking Academy",
+        date: "Nov 19, 2026",
+        category: "Technical & Cloud",
+        certId: "Cert ID: 1f4d6675-dc68-48c1-b99f-d24e49dc7e94",
+        file: "assets/certificates/Introduction-to-Cybersecurity-Cisco.pdf",
+        desc: "Foundational cybersecurity training covering cyber threats, vulnerabilities, network defense, and security best practices.",
+        tags: ["Cisco", "Cybersecurity"]
+      },
+      {
+        title: "Digital Marketing Certified",
+        org: "HubSpot Academy",
+        date: "Nov 15, 2026 – Dec 14, 2028",
+        category: "Technical & Cloud",
+        certId: "Code: 886e20de501d4491a6448fab3be0b92c",
+        file: "assets/certificates/Digital-Marketing-HubSpot.pdf",
+        desc: "Certified in SEO, inbound marketing strategy, social media engagement, video content, and campaign analytics.",
+        tags: ["HubSpot", "SEO"]
+      },
+      {
+        title: "AWS Cloud Practitioner Essentials",
+        org: "AWS Training & Certification",
+        date: "Nov 12, 2026",
+        category: "Technical & Cloud",
+        certId: "Verified AWS Completion",
+        file: "assets/certificates/AWS-Cloud-Practitioner-Essentials.pdf",
+        desc: "Completed core AWS cloud architecture, security, pricing, and foundational cloud services training.",
+        tags: ["AWS", "Cloud"]
+      },
+      {
+        title: "MATLAB Onramp",
+        org: "MathWorks Training Services",
+        date: "Nov 02, 2026",
+        category: "Technical & Cloud",
+        certId: "100% Complete (2 hours)",
+        file: "assets/certificates/MATLAB-Onramp.pdf",
+        desc: "Completed 100% of the self-paced MathWorks computational programming and data visualization course.",
+        tags: ["MathWorks", "MATLAB"]
+      },
+      {
+        title: "Jalebi - Vina Vidai Quiz",
+        org: "Tamil Mandram @ KPRIET (Sangamam)",
+        date: "Oct 13, 2026",
+        category: "Leadership & Social",
+        certId: "Sangamam Participation",
+        file: "assets/certificates/Jalebi-Quiz-Tamil-Mandram.pdf",
+        desc: "Active participation in the Sangamam cultural and literary quiz event organized by Tamil Mandram @ KPRIET.",
+        tags: ["Tamil Mandram", "Quiz"]
+      },
+      {
+        title: "Hands-Only CPR Participation",
+        org: "American Heart Association / Ganga Medical Centre & Hospitals",
+        date: "Oct 10, 2026",
+        category: "Leadership & Social",
+        certId: "AHA Awareness Certificate",
+        file: "assets/certificates/Hands-Only-CPR-Participation.pdf",
+        desc: "Completed practical Hands-Only CPR training and pledged to spread community life-saving awareness.",
+        tags: ["AHA", "Community"]
+      },
+      {
+        title: "Rural Outreach & Community Empowerment",
+        org: "NSS Cell, KPRIET (First-Year Orientation)",
+        date: "Aug 19 – Sep 08, 2026",
+        category: "Leadership & Social",
+        certId: "First-Year Orientation Programme",
+        file: "assets/certificates/Rural-Outreach-NSS.pdf",
+        desc: "Participated in NSS rural outreach initiatives focused on social responsibility and community empowerment.",
+        tags: ["NSS", "Outreach"]
+      }
+    ];
+
+    const certGrid = document.getElementById("certGrid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderCertificates(filter = "All") {
+      certGrid.innerHTML = "";
+      const filtered = filter === "All"
+        ? certificates
+        : certificates.filter(c => c.category === filter);
+
+      filtered.forEach(item => {
+        const originalIndex = certificates.indexOf(item);
+        const card = document.createElement("article");
+        card.className = "rounded-2xl bg-cream border border-amber-900/10 p-6 shadow-sm hover:shadow-md hover:border-burnt/50 transition duration-200 flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-burnt/10 text-burnt text-[10px] font-bold uppercase tracking-wider">
+                ${item.category}
+              </span>
+              <span class="text-[11px] font-semibold text-neutral-500">${item.date}</span>
+            </div>
+            <h3 class="text-base font-bold text-charcoal leading-snug">${item.title}</h3>
+            <p class="text-xs font-semibold text-neutral-500 mt-1">${item.org}</p>
+            <p class="text-[11px] font-mono text-burnt/90 mt-2 truncate" title="${item.certId}">${item.certId}</p>
+            <p class="text-xs text-neutral-700 mt-2.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-sand flex flex-col gap-3">
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="px-2 py-0.5 rounded-full bg-sand text-charcoal text-[10px] font-semibold">${t}</span>`).join("")}
+            </div>
+            <button onclick="openCertModal(${originalIndex})" class="w-full py-2.5 px-4 rounded-xl bg-charcoal text-cream text-xs font-bold hover:bg-burnt transition flex items-center justify-center gap-2">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              View Original Certificate
+            </button>
+          </div>
+        `;
+        certGrid.appendChild(card);
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => {
+          b.classList.remove("bg-charcoal", "text-cream", "border-charcoal");
+          b.classList.add("bg-cream", "text-charcoal", "border-amber-900/20");
+        });
+        btn.classList.add("bg-charcoal", "text-cream", "border-charcoal");
+        btn.classList.remove("bg-cream", "text-charcoal", "border-amber-900/20");
+        renderCertificates(btn.dataset.filter);
+      });
+    });
+
+    // Modal handlers for viewing original PDF files
+    const certModal = document.getElementById("certModal");
+    const modalPdfFrame = document.getElementById("modalPdfFrame");
+
+    function openCertModal(index) {
+      const item = certificates[index];
+      document.getElementById("modalCategory").textContent = item.category;
+      document.getElementById("modalDate").textContent = item.date;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalOrg").textContent = item.org;
+      document.getElementById("modalId").textContent = item.certId;
+      document.getElementById("modalFilePath").textContent = item.file;
+      modalPdfFrame.src = item.file;
+      document.getElementById("modalOpenFull").href = item.file;
+      document.getElementById("modalDownload").href = item.file;
+      certModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeCertModal() {
+      certModal.classList.add("hidden");
+      modalPdfFrame.src = "";
+      document.body.style.overflow = "";
+    }
+    certModal.addEventListener("click", (e) => { if (e.target === certModal) closeCertModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCertModal(); });
+
+    // Sticky Navbar Background
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        navbar.classList.add("bg-charcoal/95", "backdrop-blur-md", "border-b", "border-white/10", "shadow-lg");
+        navbar.classList.remove("bg-transparent");
+      } else {
+        navbar.classList.remove("bg-charcoal/95", "backdrop-blur-md", "border-b", "border-white/10", "shadow-lg");
+        navbar.classList.add("bg-transparent");
+      }
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    mobileMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Initial render
+    renderCertificates("All");
+  </script>
+</body>
+</html>
